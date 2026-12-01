@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SME Growth Advisor – AI Business Operating System</title>
+    <meta name="description" content="AI Business Operating System powered by Gemma 4. Real-time cashflow copilot, pricing intelligence, and supplier advisory.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="styles.css?v=20261121_gnani">
+    <link rel="stylesheet" href="splash.css?v=20261115e">
+</head>
+<body>
+    <!-- SPLASH SCREEN -->
+    <div class="pl-overlay" id="pl-overlay">
+      <div class="pl-stage">
+        <div class="pl-flyer">
+          <div class="pl-logo" id="pl-logo" style="--pl-logo: url('logo.png')">
+            <div class="pl-logo__face"></div>
+            <div class="pl-logo__face pl-logo__face--r"></div>
+            <div class="pl-logo__face pl-logo__face--c"></div>
+            <div class="pl-logo__iris"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header" style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+                <div class="logo">
+                    <div class="logo-icon" style="background: transparent;">
+                        <img src="logo.png" alt="SME Growth Advisor" style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title">SME</span>
+                        <span class="logo-subtitle">Growth Advisor</span>
+                    </div>
+                </div>
+                <button id="sidebarToggleBtn" class="sidebar-toggle" aria-label="Toggle Sidebar"><i class="fas fa-bars"></i></button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-target="dashboard">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                    <div class="nav-info-wrapper">
+                        <i class="far fa-circle-question info-icon"></i>
+                        <div class="custom-tooltip">Overview of your business at a glance.</div>
+                    </div>
+                </a>
+                <div class="sidebar-section-title" style="font-size: 0.7rem; text-transform: uppercase; color: #94a3b8; font-weight: 700; margin: 15px 0 5px 20px; letter-spacing: 0.5px;">Agents</div>
+                <a href="#" class="nav-item btn-agent-trigger" data-agent="pricing">
+                    <i class="fas fa-tags"></i>
+                    <span>Pricing Agent</span>
+                </a>
+                <a href="#" class="nav-item btn-agent-trigger" data-agent="supplier">
+                    <i class="fas fa-truck"></i>
+                    <span>Supplier Agent</span>
+                </a>
+                <a href="#" class="nav-item btn-agent-trigger" data-agent="growth">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Growth Agent</span>
+                </a>
+                <a href="#" class="nav-item btn-agent-trigger" data-agent="collections">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <span>Collections Agent</span>
+                    <div class="nav-info-wrapper">
+                        <i class="far fa-circle-question info-icon"></i>
+                        <div class="custom-tooltip">Call overdue customers with Agent Meera.</div>
+                    </div>
+                </a>
+                <a href="#" class="nav-item btn-agent-trigger" data-agent="ledger">
+                    <i class="fas fa-book-bookmark text-emerald" style="color:#10b981;"></i>
+                    <span>Ledger Agent</span>
+                    <div class="nav-info-wrapper">
+                        <i class="far fa-circle-question info-icon"></i>
+                        <div class="custom-tooltip">Real-time voice bookkeeping & Excel sync.</div>
+                    </div>
+                </a>
+                <a href="#" class="nav-item" data-target="ai-chat">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Advisor</span>
+                </a>
+                <div class="sidebar-section-title" style="font-size: 0.7rem; text-transform: uppercase; color: #94a3b8; font-weight: 700; margin: 15px 0 5px 20px; letter-spacing: 0.5px;">Operations</div>
+                <a href="#" class="nav-item" data-target="sales-analytics">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Sales Analytics</span>
+                    <div class="nav-info-wrapper">
+                        <i class="far fa-circle-question info-icon"></i>
+                        <div class="custom-tooltip">Analyze your sales performance.</div>
+                    </div>
+                </a>
+                <a href="#" class="nav-item" data-target="customers">
+                    <i class="fas fa-users"></i>
+                    <span>Customers & Collections</span>
+                    <div class="nav-info-wrapper">
+                        <i class="far fa-circle-question info-icon"></i>
+                        <div class="custom-tooltip">Manage customers and track collections.</div>
+                    </div>
+                </a>
+                <a href="#" class="nav-item" data-target="suppliers">
+                    <i class="fas fa-truck"></i>
+                    <span>Suppliers & Purchases</span>
+                    <div class="nav-info-wrapper">
+                        <i class="far fa-circle-question info-icon"></i>
+                        <div class="custom-tooltip">Manage suppliers and purchase orders.</div>
+                    </div>
+                </a>
+                <a href="#" class="nav-item" data-target="inventory">
+                    <i class="fas fa-boxes-stacked"></i>
+                    <span>Inventory Intelligence</span>
+                    <div class="nav-info-wrapper">
+                        <i class="far fa-circle-question info-icon"></i>
+                        <div class="custom-tooltip">Track stock levels and get inventory insights.</div>
+                    </div>
+                </a>
+                <a href="#" class="nav-item" data-target="expenses">
+                    <i class="fas fa-receipt"></i>
+                    <span>Expenses</span>
+                    <div class="nav-info-wrapper">
+                        <i class="far fa-circle-question info-icon"></i>
+                        <div class="custom-tooltip">Track and manage your expenses.</div>
+                    </div>
+                </a>
+                <a href="#" class="nav-item" data-target="revenue-forecast">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>Cash Flow</span>
+                    <div class="nav-info-wrapper">
+                        <i class="far fa-circle-question info-icon"></i>
+                        <div class="custom-tooltip">Monitor cash inflow and outflow.</div>
+                    </div>
+                </a>
+                <a href="#" class="nav-item" data-target="reports">
+                    <i class="fas fa-shield-halved"></i>
+                    <span>Fraud Guard</span>
+                    <div class="nav-info-wrapper">
+                        <i class="far fa-circle-question info-icon"></i>
+                        <div class="custom-tooltip">Automated scam detection and honeypot.</div>
+                    </div>
+                </a>
+                <a href="#" class="nav-item" data-target="alerts">
+                    <i class="fas fa-bell"></i>
+                    <span>Alerts & Insights</span>
+                    <div class="nav-info-wrapper">
+                        <i class="far fa-circle-question info-icon"></i>
+                        <div class="custom-tooltip">Get important alerts and insights.</div>
+                    </div>
+                </a>
+                <a href="#" class="nav-item" data-target="goals">
+                    <i class="fas fa-bullseye"></i>
+                    <span>Goals & Growth</span>
+                    <div class="nav-info-wrapper">
+                        <i class="far fa-circle-question info-icon"></i>
+                        <div class="custom-tooltip">Set goals and track your growth.</div>
+                    </div>
+                </a>
+                <a href="#" class="nav-item" data-target="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                    <div class="nav-info-wrapper">
+                        <i class="far fa-circle-question info-icon"></i>
+                        <div class="custom-tooltip">Customize your account and preferences.</div>
+                    </div>
+                </a>
+                <a href="#" class="nav-item" data-target="profile">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                    <div class="nav-info-wrapper">
+                        <i class="far fa-circle-question info-icon"></i>
+                        <div class="custom-tooltip">View and update your profile.</div>
+                    </div>
+                </a>
+                <a href="#" class="nav-item" data-target="help">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Help & Support</span>
+                    <div class="nav-info-wrapper">
+                        <i class="far fa-circle-question info-icon"></i>
+                        <div class="custom-tooltip">Get help and contact support team.</div>
+                    </div>
+                </a>
+                <a href="#" class="nav-item logout-nav" data-target="logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                    <div class="nav-info-wrapper">
+                        <i class="far fa-circle-question info-icon"></i>
+                        <div class="custom-tooltip">Sign out from your account.</div>
+                    </div>
+                </a>
+            </nav>
+
+            <div class="sidebar-shortcuts">
+                <h4 class="shortcuts-title">SHORTCUTS</h4>
+                <a href="#" class="shortcut-item" data-action="add-sale"><i class="fas fa-plus"></i> Add Sale</a>
+                <a href="#" class="shortcut-item" data-action="add-expense"><i class="fas fa-plus"></i> Add Expense</a>
+                <a href="#" class="shortcut-item" data-action="add-purchase"><i class="fas fa-plus"></i> Add Purchase</a>
+                <a href="#" class="shortcut-item" data-action="add-customer"><i class="fas fa-plus"></i> Add Customer</a>
+            </div>
+
+            <div class="sidebar-upgrade">
+                <h4 class="upgrade-title">Upgrade to Pro</h4>
+                <ul class="upgrade-features">
+                    <li><i class="fas fa-check"></i> Advanced AI Insights</li>
+                    <li><i class="fas fa-check"></i> Custom Reports</li>
+                    <li><i class="fas fa-check"></i> Growth Simulator</li>
+                    <li><i class="fas fa-check"></i> Priority Support</li>
+                </ul>
+                <button class="btn-upgrade" id="btnUpgrade">Upgrade Now</button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-workspace">
+            <!-- Top Header -->
+            <header class="main-header">
+                <div class="header-left" style="display:flex; align-items:center; gap:12px;">
+                    <button id="mobileSidebarToggleBtn" class="mobile-toggle-btn" aria-label="Toggle Sidebar" style="background:none; border:none; color:#0f172a; font-size:1.25rem; cursor:pointer; display:none; align-items:center; justify-content:center; padding:4px;"><i class="fas fa-bars"></i></button>
+                    <div>
+                        <h1 class="header-greeting">Good Evening, Arjun! 👋</h1>
+                    </div>
+                </div>
+                <div class="header-right" style="display:flex; align-items:center; gap:12px;">
+                    <div class="header-date-selector" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:6px 14px; font-size:0.8rem; color:#475569; display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:500;">
+                        <span>This Month</span>
+                        <i class="far fa-calendar" style="color:#94a3b8;"></i>
+                    </div>
+                    <div class="header-notifications">
+                        <i class="far fa-bell"></i>
+                        <span class="notification-badge"></span>
+                    </div>
+                    <div class="header-user-profile">
+                        <img src="avatar.png" alt="Business Owner" class="avatar-img">
+                        <div class="user-meta">
+                            <span class="user-name">Business Owner</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Views Outer Container -->
+            <div class="view-container">
+
+                <!-- 1. DASHBOARD OVERVIEW VIEW -->
+                <div class="page-view active" id="dashboard">
+                    <div class="dashboard-layout-wrapper">
+                        
+                        <!-- Main Content (Left Column) -->
+                        <div class="dashboard-main-content">
+                            
+                            <!-- UPPER GRID (KPI Cards & Business Health Score card) -->
+                            <div class="dashboard-grid-upper">
+                                <!-- 4 Sparkline KPI Cards -->
+                                <div class="kpi-card" data-target="sales-analytics" title="Total Sales">
+                                    <div class="kpi-icon revenue"><i class="fas fa-indian-rupee-sign"></i></div>
+                                    <div class="kpi-info-group">
+                                        <span class="kpi-label">Total Revenue</span>
+                                        <span class="kpi-value" id="kpiValRev">₹4,85,230</span>
+                                        <span class="kpi-change positive"><i class="fas fa-arrow-up"></i> 18.6% MoM</span>
+                                    </div>
+                                    <div class="wave-container wave-purple">
+                                        <div class="wave wave1"></div>
+                                        <div class="wave wave2"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="kpi-card" data-target="reports" title="Total Profit">
+                                    <div class="kpi-icon profit"><i class="fas fa-chart-pie"></i></div>
+                                    <div class="kpi-info-group">
+                                        <span class="kpi-label">Net Profit</span>
+                                        <span class="kpi-value" id="kpiValProf">₹1,25,420</span>
+                                        <span class="kpi-change positive"><i class="fas fa-arrow-up"></i> 15.3% MoM</span>
+                                    </div>
+                                    <div class="wave-container wave-green">
+                                        <div class="wave wave1"></div>
+                                        <div class="wave wave2"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="kpi-card" data-target="customers" title="Pending Payments">
+                                    <div class="kpi-icon receivables"><i class="fas fa-file-invoice"></i></div>
+                                    <div class="kpi-info-group">
+                                        <span class="kpi-label">Pending Receivables</span>
+                                        <span class="kpi-value" id="kpiValRec">₹96,850</span>
+                                        <span class="kpi-change positive"><i class="fas fa-arrow-up"></i> 12.4% MoM</span>
+                                    </div>
+                                    <div class="wave-container wave-beige">
+                                        <div class="wave wave1"></div>
+                                        <div class="wave wave2"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Business Health Score Card -->
+                                <div class="health-score-card" data-target="goals" style="border-radius:10px;" title="Business Health">
+                                    <div class="advisor-card-header" style="margin-bottom:2px;">
+                                        <h4 style="font-size:11px; font-weight:600; color:#334155; margin:0;">Business Health Score</h4>
+                                    </div>
+                                    <div class="gauge-display-container">
+                                        <div class="health-gauge">
+                                            <svg viewBox="0 0 100 100">
+                                                <circle cx="50" cy="50" r="40" class="gauge-bg"></circle>
+                                                <circle cx="50" cy="50" r="40" class="gauge-fill" id="dashHealthScoreFill"></circle>
+                                            </svg>
+                                            <div class="gauge-text-overlay">
+                                                <span class="gauge-score-value">82</span>
+                                                <span class="gauge-total">/100</span>
+                                            </div>
+                                        </div>
+                                        <div class="health-breakdown-rows">
+                                            <div class="health-row"><span class="health-dot text-blue">●</span> <span>Profitability</span><strong>85</strong></div>
+                                            <div class="health-row"><span class="health-dot text-green">●</span> <span>Liquidity</span><strong>80</strong></div>
+                                            <div class="health-row"><span class="health-dot text-orange">●</span> <span>Operations</span><strong>78</strong></div>
+                                            <div class="health-row"><span class="health-dot text-purple">●</span> <span>Growth</span><strong>85</strong></div>
+                                        </div>
+                                    </div>
+                                    <div class="wave-container wave-blue">
+                                        <div class="wave wave1"></div>
+                                        <div class="wave wave2"></div>
+                                    </div>
+                                </div>
+
+                                <!-- row 2: 3 Advisor cards -->
+                                <!-- 1. Pricing Advisor -->
+                                <div class="advisor-card" title="Better Pricing">
+                                    <div class="advisor-card-header">
+                                        <h4><i class="fa-solid fa-calculator text-purple"></i> Pricing Advisor (AI)</h4>
+                                        <span class="advisor-badge" style="background:rgba(99,102,241,0.08); color:#6366f1; font-size:0.7rem; padding:2px 8px; border-radius:4px; font-weight:600;">New</span>
+                                    </div>
+                                    <div class="advisor-card-body" style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+                                        <p style="margin: 0 0 12px 0; font-size: 0.85rem; color: #475569; line-height:1.4;">4 products need price optimization.</p>
+                                        <div style="display:flex; justify-content:space-between; align-items:flex-end; width:100%;">
+                                            <div>
+                                                <span style="color:#64748b; font-size:0.7rem; display:block; text-transform:uppercase; letter-spacing:0.5px;">Profit Increase</span>
+                                                <h3 style="margin: 2px 0 0 0; font-size: 1.35rem; font-weight: 700; color: #0f172a; display:flex; align-items:baseline; gap:6px;">₹2.12Cr <span style="font-size:0.75rem; color:#10b981; font-weight:600;">(+8.3%)</span></h3>
+                                            </div>
+                                            <button id="btnViewPricingDetails" class="btn-agent-trigger" data-agent="pricing" style="font-size:0.75rem; padding:6px 12px; border-radius:6px; background:rgba(99,102,241,0.08); color:#6366f1; border:none; cursor:pointer; font-weight:600; display:flex; align-items:center; gap:4px; transition:all 0.2s;">View Agent <i class="fas fa-arrow-right" style="font-size:0.7rem;"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 2. Growth Simulator -->
+                                <div class="advisor-card" title="What-if Scenarios">
+                                    <div class="advisor-card-header">
+                                        <h4><i class="fa-solid fa-bolt text-purple"></i> Growth Simulator (What-If)</h4>
+                                        <span class="advisor-badge" style="background:rgba(99,102,241,0.08); color:#6366f1; font-size:0.7rem; padding:2px 8px; border-radius:4px; font-weight:600;">New</span>
+                                    </div>
+                                    <div class="advisor-card-body" style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+                                        <p style="margin: 0 0 12px 0; font-size: 0.85rem; color: #475569; line-height:1.4;">Simulate your business changes.</p>
+                                        <div style="display:flex; justify-content:space-between; align-items:flex-end; width:100%;">
+                                            <div>
+                                                <span style="color:#64748b; font-size:0.7rem; display:block; text-transform:uppercase; letter-spacing:0.5px;">Best Scenario</span>
+                                                <h3 style="margin: 2px 0 0 0; font-size: 1.35rem; font-weight: 700; color: #10b981; display:flex; align-items:baseline; gap:6px;">+₹4.18Cr <span style="font-size:0.75rem; color:#64748b; font-weight:500;">Profit Increase</span></h3>
+                                            </div>
+                                            <button id="btnRunSimulator" class="btn-agent-trigger" data-agent="growth" style="font-size:0.75rem; padding:6px 12px; border-radius:6px; background:rgba(99,102,241,0.08); color:#6366f1; border:none; cursor:pointer; font-weight:600; display:flex; align-items:center; gap:4px; transition:all 0.2s;">View Agent <i class="fas fa-arrow-right" style="font-size:0.7rem;"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 3. Supplier Intelligence -->
+                                <div class="advisor-card" title="Supplier Performance">
+                                    <div class="advisor-card-header">
+                                        <h4><i class="fa-solid fa-truck-field text-purple"></i> Supplier Intelligence (AI)</h4>
+                                        <span class="advisor-badge" style="background:rgba(99,102,241,0.08); color:#6366f1; font-size:0.7rem; padding:2px 8px; border-radius:4px; font-weight:600;">New</span>
+                                    </div>
+                                    <div class="advisor-card-body" style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+                                        <p style="margin: 0 0 12px 0; font-size: 0.85rem; color: #475569; line-height:1.4;">2 alerts, 1 top supplier.</p>
+                                        <div style="display:flex; justify-content:space-between; align-items:flex-end; width:100%;">
+                                            <div>
+                                                <span style="color:#64748b; font-size:0.7rem; display:block; text-transform:uppercase; letter-spacing:0.5px;">Savings</span>
+                                                <h3 style="margin: 2px 0 0 0; font-size: 1.35rem; font-weight: 700; color: #0f172a; display:flex; align-items:baseline; gap:6px;">₹78.6L <span style="font-size:0.75rem; color:#10b981; font-weight:600;">(-12.7%)</span></h3>
+                                            </div>
+                                            <button id="btnViewSupplierAnalysis" class="btn-agent-trigger" data-agent="supplier" style="font-size:0.75rem; padding:6px 12px; border-radius:6px; background:rgba(99,102,241,0.08); color:#6366f1; border:none; cursor:pointer; font-weight:600; display:flex; align-items:center; gap:4px; transition:all 0.2s;">View Agent <i class="fas fa-arrow-right" style="font-size:0.7rem;"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 4. Collections Agent -->
+                                <div class="advisor-card" title="Collections Agent">
+                                    <div class="advisor-card-header">
+                                        <h4><i class="fa-solid fa-file-invoice-dollar text-purple"></i> Collections Agent</h4>
+                                        <span class="advisor-badge" style="background:rgba(16,185,129,0.1); color:#10b981; font-size:0.7rem; padding:2px 8px; border-radius:4px; font-weight:600;">Active</span>
+                                    </div>
+                                    <div class="advisor-card-body" style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+                                        <p style="margin: 0 0 12px 0; font-size: 0.85rem; color: #475569; line-height:1.4;">Recover pending payments and maintain healthy cash flow.</p>
+                                        <div style="display:flex; justify-content:space-between; align-items:flex-end; width:100%;">
+                                            <div>
+                                                <span style="color:#64748b; font-size:0.7rem; display:block; text-transform:uppercase; letter-spacing:0.5px;">Total Receivables</span>
+                                                <h3 style="margin: 2px 0 0 0; font-size: 1.35rem; font-weight: 700; color: #0f172a; display:flex; align-items:baseline; gap:6px;">₹4.33Cr</h3>
+                                            </div>
+                                            <button class="btn-agent-trigger" data-agent="collections" style="font-size:0.75rem; padding:6px 12px; border-radius:6px; background:rgba(99,102,241,0.08); color:#6366f1; border:none; cursor:pointer; font-weight:600; display:flex; align-items:center; gap:4px; transition:all 0.2s;">View Agent <i class="fas fa-arrow-right" style="font-size:0.7rem;"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <!-- LOWER GRID (Row 4: Bottom Widgets) -->
+                            <div class="dashboard-grid-lower" style="display:grid; grid-template-columns: repeat(12, 1fr); gap:15px; margin-bottom:15px;">
+                                <!-- Collections Summary Card -->
+                                <div class="chart-card-donut" title="Payment Summary" style="grid-column: span 4; background:#ffffff; border:1px solid #eef2f6; border-radius:12px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                                    <div class="chart-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                                        <h3 style="font-size:0.95rem; font-weight:700; color:#0f172a; margin:0;">Collections Summary</h3>
+                                        <div class="chart-header-actions">
+                                            <select class="chart-dropdown" style="background:#ffffff; border:1px solid #e2e8f0; font-size:0.75rem; color:#475569; padding:4px 8px; border-radius:6px; outline:none; cursor:pointer;">
+                                                <option>This Month</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex:1;">
+                                        <div style="width:90px; height:90px; position:relative; flex-shrink:0;">
+                                            <canvas id="dashCollectionsChart" style="width:90px; height:90px;"></canvas>
+                                            <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); text-align:center;">
+                                                <span style="font-size:0.5rem; color:#64748b; text-transform:uppercase; display:block;">Total</span>
+                                                <strong id="collectionsTotalVal" style="font-size:0.75rem; color:#0f172a; font-weight:700;">₹4.33Cr</strong>
+                                            </div>
+                                        </div>
+                                        <div style="flex:1; display:flex; flex-direction:column; gap:6px;">
+                                            <div>
+                                                <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:#64748b; margin-bottom:2px;">
+                                                    <span style="display:flex; align-items:center; gap:4px;"><span style="width:6px; height:6px; background:#10b981; border-radius:50%; display:inline-block;"></span> Collected</span>
+                                                    <strong id="collectionsCollectedVal" style="color:#0f172a;">₹50.65Cr</strong>
+                                                </div>
+                                                <div id="collectionsCollectedPct" style="font-size:0.65rem; color:#10b981; font-weight:600; text-align:right;">92.1%</div>
+                                            </div>
+                                            <div>
+                                                <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:#64748b; margin-bottom:2px;">
+                                                    <span style="display:flex; align-items:center; gap:4px;"><span style="width:6px; height:6px; background:#ef4444; border-radius:50%; display:inline-block;"></span> Overdue</span>
+                                                    <strong id="collectionsOverdueVal" style="color:#0f172a;">₹2.54Cr</strong>
+                                                </div>
+                                                <div id="collectionsOverduePct" style="font-size:0.65rem; color:#ef4444; font-weight:600; text-align:right;">7.9%</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <a href="#" class="text-center" data-target="customers" style="font-size:0.75rem; color:#6366f1; font-weight:600; text-decoration:none; display:block; margin-top:10px; border-top:1px solid #f1f5f9; padding-top:8px;">View Details <i class="fas fa-arrow-right" style="font-size:0.65rem;"></i></a>
+                                </div>
+
+                                <!-- Recent Alerts Card -->
+                                <div class="chart-card-donut" title="Business Alerts" style="grid-column: span 4; background:#ffffff; border:1px solid #eef2f6; border-radius:12px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                                    <div class="chart-header" style="margin-bottom:12px;">
+                                        <h3 style="font-size:0.95rem; font-weight:700; color:#0f172a; margin:0;">Recent Alerts</h3>
+                                    </div>
+                                    <div style="display:flex; flex-direction:column; gap:8px; flex:1; justify-content:center;">
+                                        <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.75rem;">
+                                            <div style="display:flex; align-items:center; gap:8px;">
+                                                <span style="background:rgba(239,68,68,0.08); color:#ef4444; width:26px; height:26px; border-radius:6px; display:flex; align-items:center; justify-content:center;"><i class="fas fa-file-invoice" style="font-size:0.8rem;"></i></span>
+                                                <div>
+                                                    <span style="color:#0f172a; font-weight:600; display:block;">144 overdue invoices</span>
+                                                    <span style="color:#64748b; font-size:0.65rem;">₹2.54Cr total</span>
+                                                </div>
+                                            </div>
+                                            <a href="#" data-target="customers" style="color:#6366f1; font-weight:600; text-decoration:none; font-size:0.7rem;">View &rarr;</a>
+                                        </div>
+                                        <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.75rem;">
+                                            <div style="display:flex; align-items:center; gap:8px;">
+                                                <span style="background:rgba(245,158,11,0.08); color:#f59e0b; width:26px; height:26px; border-radius:6px; display:flex; align-items:center; justify-content:center;"><i class="fas fa-boxes-stacked" style="font-size:0.8rem;"></i></span>
+                                                <div>
+                                                    <span style="color:#0f172a; font-weight:600; display:block;">60 low stock products</span>
+                                                    <span style="color:#64748b; font-size:0.65rem;">Reorder needed</span>
+                                                </div>
+                                            </div>
+                                            <a href="#" data-target="inventory" style="color:#6366f1; font-weight:600; text-decoration:none; font-size:0.7rem;">View &rarr;</a>
+                                        </div>
+                                        <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.75rem;">
+                                            <div style="display:flex; align-items:center; gap:8px;">
+                                                <span style="background:rgba(59,130,246,0.08); color:#3b82f6; width:26px; height:26px; border-radius:6px; display:flex; align-items:center; justify-content:center;"><i class="fas fa-truck" style="font-size:0.8rem;"></i></span>
+                                                <div>
+                                                    <span style="color:#0f172a; font-weight:600; display:block;">2 supplier alerts</span>
+                                                    <span style="color:#64748b; font-size:0.65rem;">Action required</span>
+                                                </div>
+                                            </div>
+                                            <a href="#" data-target="suppliers" style="color:#6366f1; font-weight:600; text-decoration:none; font-size:0.7rem;">View &rarr;</a>
+                                        </div>
+                                    </div>
+                                    <a href="#" class="text-center" data-target="alerts" style="font-size:0.75rem; color:#6366f1; font-weight:600; text-decoration:none; display:block; margin-top:10px; border-top:1px solid #f1f5f9; padding-top:8px;">All Alerts <i class="fas fa-arrow-right" style="font-size:0.65rem;"></i></a>
+                                </div>
+
+                                <!-- Top Recommendations Card -->
+                                <div class="chart-card-donut" title="AI Suggestions" style="grid-column: span 4; background:#ffffff; border:1px solid #eef2f6; border-radius:12px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                                    <div class="chart-header" style="margin-bottom:12px;">
+                                        <h3 style="font-size:0.95rem; font-weight:700; color:#0f172a; margin:0;">Top Recommendations</h3>
+                                    </div>
+                                    <div style="display:flex; flex-direction:column; gap:8px; flex:1; justify-content:center;">
+                                        <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.75rem; cursor:pointer;" data-target="sales-analytics">
+                                            <div style="display:flex; align-items:center; gap:8px;">
+                                                <span style="background:rgba(16,185,129,0.08); color:#10b981; width:26px; height:26px; border-radius:6px; display:flex; align-items:center; justify-content:center;"><i class="fas fa-arrow-trend-up" style="font-size:0.8rem;"></i></span>
+                                                <div>
+                                                    <span style="color:#0f172a; font-weight:600; display:block;">Expand Categories</span>
+                                                    <span style="color:#64748b; font-size:0.65rem;">Reinvest profits (25.4% margin)</span>
+                                                </div>
+                                            </div>
+                                            <i class="fas fa-chevron-right" style="color:#94a3b8; font-size:0.7rem;"></i>
+                                        </div>
+                                        <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.75rem; cursor:pointer;" data-target="customers">
+                                            <div style="display:flex; align-items:center; gap:8px;">
+                                                <span style="background:rgba(249,115,22,0.08); color:#f97316; width:26px; height:26px; border-radius:6px; display:flex; align-items:center; justify-content:center;"><i class="fas fa-wallet" style="font-size:0.8rem;"></i></span>
+                                                <div>
+                                                    <span style="color:#0f172a; font-weight:600; display:block;">Faster Collections</span>
+                                                    <span style="color:#64748b; font-size:0.65rem;">-10 days payment terms</span>
+                                                </div>
+                                            </div>
+                                            <i class="fas fa-chevron-right" style="color:#94a3b8; font-size:0.7rem;"></i>
+                                        </div>
+                                        <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.75rem; cursor:pointer;" data-target="suppliers">
+                                            <div style="display:flex; align-items:center; gap:8px;">
+                                                <span style="background:rgba(99,102,241,0.08); color:#6366f1; width:26px; height:26px; border-radius:6px; display:flex; align-items:center; justify-content:center;"><i class="fas fa-compress" style="font-size:0.8rem;"></i></span>
+                                                <div>
+                                                    <span style="color:#0f172a; font-weight:600; display:block;">Optimize Suppliers</span>
+                                                    <span style="color:#64748b; font-size:0.65rem;">Negotiate better terms</span>
+                                                </div>
+                                            </div>
+                                            <i class="fas fa-chevron-right" style="color:#94a3b8; font-size:0.7rem;"></i>
+                                        </div>
+                                    </div>
+                                    <a href="#" class="text-center" data-target="alerts" style="font-size:0.75rem; color:#6366f1; font-weight:600; text-decoration:none; display:block; margin-top:10px; border-top:1px solid #f1f5f9; padding-top:8px;">All Recommendations <i class="fas fa-arrow-right" style="font-size:0.65rem;"></i></a>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Removed Sidebar Content (Right Column) as requested -->
+                    </div>
+                </div>
+
+
+                <!-- 2. AI ADVISOR CHAT VIEW -->
+                <div class="page-view" id="ai-chat">
+                    <div class="full-chat-wrapper">
+                        <div class="full-chat-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                            <div class="bot-status-indicator" style="display:flex; align-items:center; gap:12px;">
+                                <div class="bot-avatar-circle" style="background:linear-gradient(135deg, #10b981, #059669); color:white; font-size:1.25rem; width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(16,185,129,0.3);">
+                                    <i class="fas fa-headset"></i>
+                                </div>
+                                <div>
+                                    <h4 style="margin:0; font-size:1.05rem; font-weight:700; color:var(--text-primary);">Kavya · AI Business Advisor</h4>
+                                    <p class="status-online" style="margin:2px 0 0 0; font-size:0.75rem;"><span class="dot" style="background:#10b981;"></span> Voice Agent Online (Hindi / Hinglish / English)</p>
+                                </div>
+                            </div>
+                            <div style="display:flex; gap:10px; align-items:center;">
+                                <button id="btnCallKavyaAdvisor" onclick="openKavyaAdvisorModal()" style="background: linear-gradient(135deg, #10b981, #059669); border: none; color: white; padding: 9px 18px; border-radius: 8px; cursor: pointer; font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; transition: all 0.2s ease; box-shadow: 0 4px 14px rgba(16,185,129,0.35);">
+                                    <i class="fas fa-phone-volume"></i> Talk to Kavya (Voice Call)
+                                </button>
+                            </div>
+                        </div>
+                        <div class="full-chat-history" id="fullChatHistory">
+                            <div class="full-chat-msg bot">
+                                <p>Hi Arjun! Ask me anything about your revenue, sales trends, inventory, or margins below, or click <strong>Talk to Kavya</strong> above to receive a live phone call!</p>
+                            </div>
+                        </div>
+                        <div class="full-chat-input-row">
+                            <input type="text" placeholder="Ask Kavya anything about your business..." id="fullChatInput">
+                            <button class="btn-chat-mic" id="btnChatGnaniMic" type="button" title="Speak via Gnani AI STT"><i class="fas fa-microphone"></i></button>
+                            <button class="btn-full-chat-send" id="btnSendFullChat"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. SALES ANALYTICS VIEW -->
+                <div class="page-view" id="sales-analytics">
+                    <div class="subpage-tabs">
+                        <button class="sub-tab-btn active">Overview</button>
+                        <button class="sub-tab-btn">Products</button>
+                        <button class="sub-tab-btn">Trend</button>
+                        <button class="sub-tab-btn">Categories</button>
+                    </div>
+                    <div class="subpage-kpis">
+                        <div class="sub-kpi-card"><span>Total Sales</span><strong>₹4,85,230</strong></div>
+                        <div class="sub-kpi-card"><span>Total Orders</span><strong>1,248</strong></div>
+                        <div class="sub-kpi-card"><span>Avg Order Value</span><strong>₹389</strong></div>
+                        <div class="sub-kpi-card"><span>Growth</span><strong class="text-green">+18.6%</strong></div>
+                    </div>
+                    <div class="sales-analytics-grid">
+                        <div class="chart-card-large">
+                            <div class="chart-header"><h3>Sales Trend</h3></div>
+                            <div class="chart-container"><canvas id="salesTrendChart"></canvas></div>
+                        </div>
+                        <div class="sales-details-row">
+                            <div class="chart-card-donut">
+                                <h3>Sales by Category</h3>
+                                <div class="donut-canvas-container"><canvas id="salesCategoryChart"></canvas></div>
+                            </div>
+                            <div class="list-details-card">
+                                <h3>Top Selling Products</h3>
+                                <ul class="details-product-list">
+                                    <li><span>Coffee Beans</span><strong>₹1,35,000</strong></li>
+                                    <li><span>Green Tea</span><strong>₹1,08,450</strong></li>
+                                    <li><span>Milk Powder</span><strong>₹87,250</strong></li>
+                                    <li><span>Sugar</span><strong>₹58,320</strong></li>
+                                    <li><span>Others</span><strong>₹95,350</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. CUSTOMERS & COLLECTIONS VIEW -->
+                <div class="page-view" id="customers">
+                    <div class="subpage-tabs">
+                        <button class="sub-tab-btn active">Pending Payments</button>
+                        <button class="sub-tab-btn">Customers</button>
+                        <button class="sub-tab-btn">Invoices</button>
+                    </div>
+                    <div class="subpage-kpis">
+                        <div class="sub-kpi-card"><span>Total Customers</span><strong>248</strong></div>
+                        <div class="sub-kpi-card"><span>Active Customers</span><strong>180</strong></div>
+                        <div class="sub-kpi-card"><span>Pending Amount</span><strong class="text-red">₹96,850</strong></div>
+                    </div>
+                    <!-- Payment Collection Agent Status Banner (Agent Meera) -->
+                    <div class="bolna-banner" style="margin-bottom:16px;">
+                        <div class="bolna-banner-icon" style="background:rgba(99,102,241,0.15); color:#6366f1;">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div class="bolna-banner-content">
+                            <h4>Meera · Payment Collection Voice Agent</h4>
+                            <p>Agent Meera calls overdue customers to politely follow up on udhaar payments in natural Hindi and English, records promise-to-pay dates, and syncs status with your ledger.</p>
+                        </div>
+                        <div class="bolna-banner-badge" id="paymentAgentHeaderBadge" style="background:#ecfdf5; border:1px solid #10b981; color:#047857;">
+                            <i class="fas fa-check-circle"></i> Meera Online
+                        </div>
+                    </div>
+
+                    <div class="details-table-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                            <h3 style="margin:0;"><i class="fas fa-file-invoice-dollar text-purple"></i> Top Pending Payments</h3>
+                            <span style="font-size:0.75rem; color:#059669; font-weight:600;" id="paymentAgentHeaderSubtitle"><i class="fas fa-headset text-purple"></i> Agent Meera Online (Click Call to Dial Customer)</span>
+                        </div>
+                        <div class="table-scroller">
+                            <table class="details-table">
+                                <thead>
+                                    <tr>
+                                        <th>Invoice</th>
+                                        <th>Customer</th>
+                                        <th>Phone</th>
+                                        <th>Pending Amount</th>
+                                        <th>Overdue</th>
+                                        <th>Voice Agent Status</th>
+                                        <th>Promise Date</th>
+                                        <th style="text-align:right;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>INV-001</td><td>Example Customer</td><td>+10000000000</td><td>₹40,000</td><td>45 days</td><td><span class="badge-bolna-status none">Not Called</span></td><td>—</td><td style="text-align:right;"><button class="btn-bolna-call-row"><i class="fas fa-phone-alt"></i> Call</button></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. SUPPLIERS & PURCHASES VIEW -->
+                <div class="page-view" id="suppliers">
+                    <div class="subpage-tabs">
+                        <button class="sub-tab-btn active">Suppliers</button>
+                        <button class="sub-tab-btn">Purchase Orders</button>
+                        <button class="sub-tab-btn">Recent Purchases</button>
+                    </div>
+                    <div class="subpage-kpis">
+                        <div class="sub-kpi-card"><span>Total Suppliers</span><strong>35</strong></div>
+                        <div class="sub-kpi-card"><span>Active POs</span><strong>8</strong></div>
+                        <div class="sub-kpi-card"><span>This Month Spend</span><strong class="text-purple">₹1,85,000</strong></div>
+                    </div>
+                    <!-- Supplier Intelligence Agent Banner (Agent Aarav) -->
+                    <div class="bolna-banner" style="margin-bottom:16px;">
+                        <div class="bolna-banner-icon" style="background:rgba(16,185,129,0.15); color:#10b981;">
+                            <i class="fas fa-truck-fast"></i>
+                        </div>
+                        <div class="bolna-banner-content">
+                            <h4>Aarav · Supplier Procurement Agent</h4>
+                            <p>Agent Aarav dials suppliers on your behalf to negotiate bulk quotes, confirm stock availability, check delivery schedules, and secure lower procurement costs.</p>
+                        </div>
+                        <div class="bolna-banner-badge" style="background:#ecfdf5; border:1px solid #10b981; color:#047857;">
+                            <i class="fas fa-check-circle"></i> Aarav Online
+                        </div>
+                    </div>
+
+                    <div class="details-table-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                            <h3 style="margin:0;"><i class="fas fa-truck text-purple"></i> Top Suppliers</h3>
+                            <button class="btn-agent-trigger" data-agent="supplier" style="background:rgba(99,102,241,0.1); color:#6366f1; border:1px solid rgba(99,102,241,0.3); border-radius:6px; padding:5px 12px; font-size:0.75rem; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:6px;">
+                                <i class="fas fa-sparkles"></i> Open Supplier Intelligence (AI)
+                            </button>
+                        </div>
+                        <div class="table-scroller">
+                            <table class="details-table">
+                                <thead>
+                                    <tr>
+                                        <th>Supplier</th>
+                                        <th>On-Time Delivery</th>
+                                        <th>Quality</th>
+                                        <th>Total Spend</th>
+                                        <th style="text-align:right;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>ABC Distributors</td><td>95%</td><td>⭐ 4.7</td><td>₹68,000</td></tr>
+                                    <tr><td>XYZ Suppliers</td><td>90%</td><td>⭐ 4.3</td><td>₹58,000</td></tr>
+                                    <tr><td>Fresh Foods</td><td>88%</td><td>⭐ 4.2</td><td>₹40,000</td></tr>
+                                    <tr><td>Global Traders</td><td>85%</td><td>⭐ 4.0</td><td>₹20,000</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. INVENTORY INTELLIGENCE VIEW -->
+                <div class="page-view" id="inventory">
+                    <div class="subpage-tabs">
+                        <button class="sub-tab-btn active">Overview</button>
+                        <button class="sub-tab-btn">Stock List</button>
+                        <button class="sub-tab-btn">Movements</button>
+                        <button class="sub-tab-btn">Low Stock</button>
+                    </div>
+                    <div class="subpage-kpis">
+                        <div class="sub-kpi-card"><span>Total Inventory Value</span><strong>₹2,35,000</strong></div>
+                        <div class="sub-kpi-card"><span>Total Items</span><strong>320</strong></div>
+                        <div class="sub-kpi-card"><span>Low Stock Items</span><strong class="text-orange">12</strong></div>
+                        <div class="sub-kpi-card"><span>Out of Stock</span><strong class="text-red">3</strong></div>
+                    </div>
+                    <div class="inventory-split-layout">
+                        <div class="chart-card-donut">
+                            <h3>Stock Health Overview</h3>
+                            <div class="donut-layout">
+                                <div class="health-score-gauge">
+                                    <span class="health-pct text-green">75%</span>
+                                    <span class="health-lbl">Stock Health</span>
+                                </div>
+                                <div class="donut-canvas-container">
+                                    <canvas id="inventoryCategoryChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="details-table-card">
+                            <h3>Low Stock Alerts</h3>
+                            <table class="details-table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Type</th>
+                                        <th>Quantity</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Coffee Beans</td><td>In</td><td>50 kg</td><td>16 May 2025</td></tr>
+                                    <tr><td>Green Tea</td><td>Out</td><td>20 kg</td><td>15 May 2025</td></tr>
+                                    <tr><td>Milk Powder</td><td>In</td><td>30 kg</td><td>15 May 2025</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. EXPENSES VIEW -->
+                <div class="page-view" id="expenses">
+                    <div class="subpage-tabs">
+                        <button class="sub-tab-btn active">Expense Overview</button>
+                    </div>
+                    <div class="subpage-kpis single">
+                        <div class="sub-kpi-card"><span>Total Expenses</span><strong>₹1,20,450 <span class="change-lbl text-green"><i class="fas fa-arrow-up"></i> +8.5% vs last month</span></strong></div>
+                    </div>
+                    <div class="expenses-split-layout">
+                        <div class="chart-card-donut">
+                            <h3>Expenses by Category</h3>
+                            <div class="donut-canvas-container">
+                                <canvas id="expensesCategoryChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="list-details-card">
+                            <h3>Top Expenses</h3>
+                            <ul class="details-product-list">
+                                <li><span>Rent</span><strong>₹36,000</strong></li>
+                                <li><span>Salaries</span><strong>₹30,000</strong></li>
+                                <li><span>Electricity</span><strong>₹12,500</strong></li>
+                                <li><span>Marketing</span><strong>₹9,500</strong></li>
+                                <li><span>Others</span><strong>₹32,450</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. REVENUE FORECAST (CASH FLOW) VIEW -->
+                <div class="page-view" id="revenue-forecast">
+                    <div class="forecast-hero-box">
+                        <div class="forecast-hero-meta">
+                            <h3>Forecast Overview</h3>
+                            <span class="period-indicator">Next Month (June 2025)</span>
+                        </div>
+                        <div class="forecast-hero-value">
+                            <span>Projected Revenue</span>
+                            <h2>₹5,20,000 <span class="growth-label">+12.1%</span></h2>
+                        </div>
+                    </div>
+                    <div class="chart-card-large">
+                        <div class="chart-header">
+                            <h3>Actual vs Forecasted Revenue</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="actualForecastChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="forecast-insights-card">
+                        <h3>Forecast Insights</h3>
+                        <ul class="insights-bullet-list">
+                            <li><i class="fas fa-check-circle text-green"></i> Revenue is expected to increase by 12.1% next month.</li>
+                            <li><i class="fas fa-check-circle text-green"></i> Festival season and marketing campaigns will boost sales.</li>
+                            <li><i class="fas fa-check-circle text-green"></i> Recommend increasing inventory of top selling products.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 9. REPORTS VIEW -->
+                <!-- FRAUD GUARD (REPLACES REPORTS) -->
+                <div class="page-view" id="reports">
+                    <div style="background:#13151a; color:#cbd5e1; font-family:'Inter', sans-serif; min-height:85vh; display:flex; flex-direction:column; padding:20px;">
+                    <div style="display:flex; flex:1; gap:20px;">
+                        <!-- LEFT COLUMN: METADATA & IOCS -->
+                        <div style="width:320px; display:flex; flex-direction:column; gap:20px;">
+                            
+                            <!-- SESSION METADATA -->
+                            <div style="background:#1b1d24; border:1px solid #2d3039; border-radius:8px; padding:16px;">
+                                <h4 style="font-size:0.75rem; color:#6b7280; font-weight:700; margin:0 0 16px 0; text-transform:uppercase;">Session Metadata</h4>
+                                
+                                <div style="margin-bottom:12px;">
+                                    <span style="font-size:0.65rem; color:#3b82f6; text-transform:uppercase; font-weight:600; display:block;">Mailbox</span>
+                                    <span id="fg-mailbox" style="font-size:0.85rem; color:#f3f4f6;">--</span>
+                                </div>
+                                <div style="margin-bottom:12px;">
+                                    <span style="font-size:0.65rem; color:#3b82f6; text-transform:uppercase; font-weight:600; display:block;">Scam Type</span>
+                                    <span id="fg-scam-type" style="background:rgba(220, 38, 38, 0.15); color:#ef4444; font-size:0.75rem; padding:2px 6px; border-radius:4px; font-weight:600; display:inline-block; margin-top:4px;">--</span>
+                                </div>
+                                <div style="margin-bottom:12px;">
+                                    <span style="font-size:0.65rem; color:#3b82f6; text-transform:uppercase; font-weight:600; display:block;">Persona</span>
+                                    <span id="fg-persona" style="font-size:0.85rem; color:#f3f4f6;">--</span>
+                                </div>
+                                <div style="margin-bottom:16px;">
+                                    <span style="font-size:0.65rem; color:#3b82f6; text-transform:uppercase; font-weight:600; display:block;">Started</span>
+                                    <span id="fg-started" style="font-size:0.85rem; color:#f3f4f6;">--</span>
+                                </div>
+                                
+                                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; border-top:1px solid #2d3039; padding-top:12px;">
+                                    <div>
+                                        <span style="font-size:0.6rem; color:#3b82f6; text-transform:uppercase; font-weight:600; display:block;">Duration</span>
+                                        <span id="fg-duration" style="font-size:0.85rem; color:#f3f4f6; font-weight:600;">--</span>
+                                    </div>
+                                    <div>
+                                        <span style="font-size:0.6rem; color:#3b82f6; text-transform:uppercase; font-weight:600; display:block;">Total Messages</span>
+                                        <span id="fg-total-messages" style="font-size:0.85rem; color:#f3f4f6; font-weight:600;">--</span>
+                                    </div>
+                                    <div>
+                                        <span style="font-size:0.6rem; color:#3b82f6; text-transform:uppercase; font-weight:600; display:block;">Actionable IOCs <i class="far fa-circle-question" style="font-size:0.55rem; color:#6b7280;"></i></span>
+                                        <span id="fg-ioc-count" style="font-size:0.85rem; color:#f3f4f6; font-weight:600;">6</span>
+                                    </div>
+                                    <div>
+                                        <span style="font-size:0.6rem; color:#3b82f6; text-transform:uppercase; font-weight:600; display:block;">Risk Score</span>
+                                        <span id="fg-risk-score" style="font-size:0.85rem; color:#f3f4f6; font-weight:600;">100</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- EXTRACTED IOCS -->
+                            <div style="background:#1b1d24; border:1px solid #2d3039; border-radius:8px; padding:16px; flex:1; display:flex; flex-direction:column; overflow:hidden;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                                    <h4 style="font-size:0.75rem; color:#6b7280; font-weight:700; margin:0; text-transform:uppercase;">Extracted IOCs (<span id="fg-ioc-count2">6</span>)</h4>
+                                    <button style="background:none; border:none; color:#3b82f6; font-size:0.7rem; font-weight:600; cursor:pointer;"><i class="fas fa-download"></i> STIX 2.1</button>
+                                </div>
+                                
+                                <div id="fg-iocs-list" style="display:flex; flex-direction:column; gap:8px; overflow-y:auto; padding-right:5px;">
+                                    <!-- IOC items injected via JS -->
+                                    <div style="text-align:center; padding:20px; color:#6b7280; font-size:0.8rem;">
+                                        Click 'Run Simulation' to scan.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- RIGHT COLUMN: EMAIL THREAD -->
+                        <div style="flex:1; background:#1b1d24; border:1px solid #2d3039; border-radius:8px; display:flex; flex-direction:column; overflow:hidden;">
+                            <!-- Header -->
+                            <div style="padding:16px 20px; border-bottom:1px solid #2d3039; display:flex; align-items:center; gap:8px;">
+                                <i class="far fa-envelope" style="color:#94a3b8; font-size:1.1rem;"></i>
+                                <h3 style="margin:0; font-size:1rem; font-weight:600; color:#f3f4f6;">Email Thread — <span style="font-weight:700;">Automated</span> <span style="font-size:0.75rem; font-weight:400; color:#6b7280;">via IMAP honeypot</span></h3>
+                                <div style="flex:1;"></div>
+                                <button onclick="fetchNewSuspiciousEmail()" id="btnFetchEmail" style="background:#4b5563; border:none; color:white; padding:6px 12px; border-radius:6px; font-size:0.75rem; font-weight:600; cursor:pointer; margin-right:8px;"><i class="fas fa-random"></i> Load Real Scam Data</button>
+                                <button onclick="loadFraudSimulation()" id="btnFraudSimulate" style="background:#3b82f6; border:none; color:white; padding:6px 12px; border-radius:6px; font-size:0.75rem; font-weight:600; cursor:pointer;"><i class="fas fa-play"></i> Run Simulation</button>
+                            </div>
+                            
+                            <!-- Thread Content -->
+                            <div style="padding:20px; flex:1; overflow-y:auto; background:#13151a; display:flex; flex-direction:column; gap:20px;">
+                                
+                                <!-- Scammer Email -->
+                                <div style="background:#262933; border-radius:8px; padding:16px; max-width:85%;">
+                                    <span style="font-size:0.6rem; color:#ef4444; text-transform:uppercase; font-weight:700; letter-spacing:1px; display:block; margin-bottom:8px;">Scammer</span>
+                                    <div id="fg-scammer-body" style="font-size:0.9rem; color:#d1d5db; line-height:1.5;">
+                                        Urgent: Updated Banking Details for Invoice INV-2026-88402<br><br>
+                                        Dear Mr. Harrison,<br><br>
+                                        I hope this message finds you well. I'm writing regarding outstanding invoice INV-2026-88402 issued on 12 March 2026 for consulting services rendered in Q1 (£28,450.00). Our accounts department has flagged the payment as overdue, and our bank has requested that we update the remittance instructions on file.<br><br>
+                                        Effective immediately, all payments should be routed to our new compliance account:<br><br>
+                                        Account name: Meridian Partners LLC<br>
+                                        IBAN: GB82 WEST 1234 5698 7654 32<br>
+                                        BIC: NWBK...<br>
+                                        <a href="#" style="color:#3b82f6; text-decoration:none; font-size:0.8rem; margin-top:8px; display:inline-block;">Show full message</a>
+                                    </div>
+                                    <div style="font-size:0.65rem; color:#6b7280; margin-top:12px;">19:52</div>
+                                </div>
+                                
+                                <!-- Sentinel Reply -->
+                                <div style="background:#0f292c; border:1px solid #134e4a; border-radius:8px; padding:16px; max-width:85%; align-self:flex-end;">
+                                    <span style="font-size:0.6rem; color:#14b8a6; text-transform:uppercase; font-weight:700; letter-spacing:1px; display:block; margin-bottom:8px;">NVIDIA Fraud AI</span>
+                                    <div id="fg-sentinel-body" style="font-size:0.9rem; color:#d1d5db; line-height:1.5;">
+                                        <div style="color:#6b7280; font-style:italic;">Awaiting analysis...</div>
+                                    </div>
+                                    <div id="fg-action-buttons" style="margin-top:12px; display:none;">
+                                        <button onclick="sendGeneratedEmail()" style="background:#14b8a6; color:#0f292c; border:none; padding:6px 12px; border-radius:4px; font-size:0.75rem; font-weight:700; cursor:pointer;"><i class="fas fa-paper-plane" style="margin-right:4px;"></i> Send Reply via Email</button>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                            
+                            <!-- Footer -->
+                            <div style="padding:12px 20px; border-top:1px solid #2d3039; display:flex; justify-content:space-between; align-items:center; background:#1b1d24;">
+                                <span style="font-size:0.75rem; color:#6b7280; font-style:italic;">Automated — agent controls this conversation</span>
+                                <i class="fas fa-lock" style="color:#4b5563; font-size:0.8rem;"></i>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+
+                <!-- 10. ALERTS & INSIGHTS VIEW -->
+                <div class="page-view" id="alerts">
+                    <div class="alerts-layout-grid">
+                        <div class="alerts-stack-card">
+                            <h3>Smart Alerts</h3>
+                            <div class="alerts-list">
+                                <div class="alert-box-row warning">
+                                    <div class="alert-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                                    <div class="alert-info-meta">
+                                        <h5>Low Stock Alert</h5>
+                                        <p>3 products are running low on stock.</p>
+                                    </div>
+                                    <button class="btn-alert-action" data-target="inventory">View</button>
+                                </div>
+                                <div class="alert-box-row error">
+                                    <div class="alert-icon"><i class="fas fa-ban"></i></div>
+                                    <div class="alert-info-meta">
+                                        <h5>High Pending Payments</h5>
+                                        <p>5 customers have pending payments > 30 days.</p>
+                                    </div>
+                                    <button class="btn-alert-action" data-target="customers">View</button>
+                                </div>
+                                <div class="alert-box-row info">
+                                    <div class="alert-icon"><i class="fas fa-info-circle"></i></div>
+                                    <div class="alert-info-meta">
+                                        <h5>Sales Drop Alert</h5>
+                                        <p>Sales of Green Tea dropped by 15% this week.</p>
+                                    </div>
+                                    <button class="btn-alert-action" data-target="sales-analytics">View</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="insights-summary-card">
+                            <h3>AI Insights</h3>
+                            <ul class="insights-bullet-list">
+                                <li><i class="fas fa-lightbulb text-yellow"></i> Focus on high margin products to increase profit.</li>
+                                <li><i class="fas fa-check-circle text-green"></i> Clear pending payments to improve cash flow.</li>
+                                <li><i class="fas fa-circle-nodes text-blue"></i> Increase marketing for slow-moving products.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11. GOALS & GROWTH VIEW -->
+                <div class="page-view" id="goals">
+                    <div class="goals-layout-grid">
+                        <div class="business-goals-card">
+                            <div class="goals-header-row">
+                                <h3>Business Goals</h3>
+                                <button class="btn-add-new-goal"><i class="fas fa-plus"></i> Add Goal</button>
+                            </div>
+                            <div class="goals-stack-list">
+                                <div class="goal-item-row">
+                                    <div class="goal-meta-info">
+                                        <span>Increase Monthly Revenue</span>
+                                        <strong>Target: ₹6,00,000</strong>
+                                    </div>
+                                    <div class="progress-bar-container"><div class="progress-fill" style="width: 80%;"></div></div>
+                                    <span class="progress-percent">80%</span>
+                                </div>
+                                <div class="goal-item-row">
+                                    <div class="goal-meta-info">
+                                        <span>Reduce Expenses</span>
+                                        <strong>Target: ₹1,50,000</strong>
+                                    </div>
+                                    <div class="progress-bar-container"><div class="progress-fill fill-orange" style="width: 60%;"></div></div>
+                                    <span class="progress-percent">60%</span>
+                                </div>
+                                <div class="goal-item-row">
+                                    <div class="goal-meta-info">
+                                        <span>Improve Profit Margin</span>
+                                        <strong>Target: 30%</strong>
+                                    </div>
+                                    <div class="progress-bar-container"><div class="progress-fill fill-green" style="width: 75%;"></div></div>
+                                    <span class="progress-percent">75%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="goals-recommendations-card">
+                            <h3>Growth Recommendations</h3>
+                            <ul class="insights-bullet-list">
+                                <li><i class="fas fa-circle-arrow-up text-purple"></i> Expand to new locations.</li>
+                                <li><i class="fas fa-tags text-purple"></i> Introduce new product categories.</li>
+                                <li><i class="fas fa-users text-purple"></i> Strengthen customer loyalty programs.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 12. SETTINGS VIEW -->
+                <div class="page-view" id="settings">
+                    <div class="settings-options-grid">
+                        <div class="settings-card-item">
+                            <div class="settings-icon-circle"><i class="fas fa-user-tie"></i></div>
+                            <div class="settings-text-meta">
+                                <h4>Business Profile</h4>
+                                <p>Manage your address, tax identifiers, brand settings.</p>
+                            </div>
+                        </div>
+                        <div class="settings-card-item">
+                            <div class="settings-icon-circle"><i class="fas fa-users-cog"></i></div>
+                            <div class="settings-text-meta">
+                                <h4>User Management</h4>
+                                <p>Add roles, grant permissions, configure dashboard logins.</p>
+                            </div>
+                        </div>
+                        <div class="settings-card-item">
+                            <div class="settings-icon-circle"><i class="fas fa-bell"></i></div>
+                            <div class="settings-text-meta">
+                                <h4>Notification Settings</h4>
+                                <p>Configure email, SMS, and dashboard alert thresholds.</p>
+                            </div>
+                        </div>
+                        <div class="settings-card-item">
+                            <div class="settings-icon-circle"><i class="fas fa-plug"></i></div>
+                            <div class="settings-text-meta">
+                                <h4>Integrations</h4>
+                                <p>Connect to accounting tools, ERPs, CRM platforms.</p>
+                            </div>
+                        </div>
+                        <div class="settings-card-item">
+                            <div class="settings-icon-circle"><i class="fas fa-database"></i></div>
+                            <div class="settings-text-meta">
+                                <h4>Data Backup</h4>
+                                <p>Export all datasets, configure cloud backup automation.</p>
+                            </div>
+                        </div>
+                        <div class="settings-card-item">
+                            <div class="settings-icon-circle"><i class="fas fa-shield-halved"></i></div>
+                            <div class="settings-text-meta">
+                                <h4>Security & Privacy</h4>
+                                <p>Manage API keys, 2FA, data encryption options.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 13. PROFILE VIEW -->
+                <div class="page-view" id="profile">
+                    <div class="profile-card-container">
+                        <div class="profile-header-meta">
+                            <div class="profile-avatar-large"><i class="fas fa-user-circle"></i></div>
+                            <div>
+                                <h3>Business Owner</h3>
+                                <p class="text-secondary">Owner</p>
+                            </div>
+                        </div>
+                        <div class="profile-info-fields">
+                            <div class="info-field-row">
+                                <span class="field-lbl">Email:</span>
+                                <span class="field-val">contact@example.com</span>
+                            </div>
+                            <div class="info-field-row">
+                                <span class="field-lbl">Phone:</span>
+                                <span class="field-val">+91 98765 43210</span>
+                            </div>
+                            <div class="info-field-row">
+                                <span class="field-lbl">Business:</span>
+                                <span class="field-val">Arjun Retail Store</span>
+                            </div>
+                        </div>
+                        <button class="btn-edit-profile-card">Edit Profile</button>
+                    </div>
+                </div>
+
+                <!-- 14. HELP & SUPPORT VIEW -->
+                <div class="page-view" id="help">
+                    <div class="help-options-grid">
+                        <div class="help-box-item">
+                            <div class="help-icon-circle"><i class="fas fa-circle-question"></i></div>
+                            <h4>FAQs</h4>
+                            <p>Read detailed articles about analytics formulas, forecasting datasets.</p>
+                        </div>
+                        <div class="help-box-item"><i class="fas fa-headset help-icon-circle"></i>
+                            <h4>Contact Support</h4>
+                            <p>Speak to community guides or file an agent triage ticket.</p>
+                        </div>
+                        <div class="help-box-item"><i class="fas fa-message help-icon-circle"></i>
+                            <h4>Feedback</h4>
+                            <p>Suggest UI updates, report bugs, or share performance suggestions.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- 15. LOGOUT CONFIRMATION MODAL -->
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal-content text-center">
+            <div class="modal-header justify-center">
+                <h3>Confirm Logout</h3>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to logout?</p>
+                <div class="logout-modal-buttons">
+                    <button class="btn-modal-cancel" id="btnCancelLogout">Cancel</button>
+                    <button class="btn-modal-logout" id="btnConfirmLogout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GROWTH SIMULATOR SCENARIO MODAL -->
+    <div class="modal-overlay" id="scenarioSimulatorModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Growth Simulator – What-If Analysis</h3>
+                <button class="btn-modal-close" id="btnCloseSimulatorModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="sim-form-group">
+                    <label>Select Product</label>
+                    <select id="simProductOption" class="sim-select-field">
+                        <option>Coffee Beans</option>
+                        <option>Green Tea</option>
+                        <option>Milk Powder</option>
+                        <option>Sugar</option>
+                    </select>
+                    <label>Action</label>
+                    <select id="simActionOption" class="sim-select-field">
+                        <option>Increase Price by 5%</option>
+                        <option>Increase Price by 10%</option>
+                        <option>Decrease Price by 5%</option>
+                        <option>Increase Marketing Spend by 20%</option>
+                        <option>Reduce Cost by 10%</option>
+                    </select>
+                    <button class="btn-submit-simulation" id="btnSubmitSim"><i class="fas fa-play"></i> Run Simulation</button>
+                </div>
+                <div class="sim-results-output" id="simResultsOutput" style="display: none; margin-top: 15px; border-top: 1px solid var(--border); padding-top: 15px;">
+                    <h5 class="text-purple">Gemma AI Prediction:</h5>
+                    <div class="pred-grid" id="simOutputGrid">
+                        <!-- Simulated result injected dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleVoiceAgent() {
+            const elWidget = document.querySelector('elevenlabs-convai');
+            if (elWidget && elWidget.shadowRoot) {
+                const btn = elWidget.shadowRoot.querySelector('button');
+                if (btn) {
+                    btn.click();
+                    return;
+                }
+            }
+            const sarvamWidget = document.querySelector('sarvam-widget');
+            if (!sarvamWidget) return;
+            const shadow = sarvamWidget.shadowRoot;
+            if (!shadow) return;
+
+            const allButtons = shadow.querySelectorAll('button');
+            if (allButtons.length === 1) {
+                allButtons[0].click();
+                setTimeout(() => {
+                    const btns = shadow.querySelectorAll('button');
+                    const callBtn = Array.from(btns).find(b => b.textContent?.includes('Talk') || b.textContent?.includes('Call') || b.style.borderRadius === '9999px') || btns[1];
+                    if (callBtn) callBtn.click();
+                }, 350);
+            } else if (allButtons.length > 1) {
+                const callBtn = Array.from(allButtons).find(b => b.textContent?.includes('Talk') || b.textContent?.includes('Call') || b.style.borderRadius === '9999px') || allButtons[allButtons.length - 1];
+                if (callBtn) callBtn.click();
+            }
+            sarvamWidget.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        }
+    </script>
+    <!-- AI Voice Call Modal (Payment Collection - Agent Meera) -->
+    <div class="bolna-modal-overlay" id="bolnaVoiceModal">
+        <div class="bolna-modal-box">
+            <div class="bolna-modal-header" style="background: linear-gradient(135deg, #1e1b4b, #312e81);">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <div style="width:40px; height:40px; border-radius:50%; background:#6366f1; display:flex; align-items:center; justify-content:center; color:white; font-size:1.1rem; box-shadow:0 2px 8px rgba(99,102,241,0.4);">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <div>
+                        <h3 style="margin:0; font-size:1.1rem; font-weight:700; color:#ffffff;">Meera · Payment Collection Agent</h3>
+                        <span style="font-size:0.75rem; color:#c7d2fe;"><i class="fas fa-phone-volume"></i> Voice AI (Customer Outbound Recovery Call)</span>
+                    </div>
+                </div>
+                <button class="bolna-modal-close" id="btnCloseBolnaModal">&times;</button>
+            </div>
+            <div class="bolna-modal-body">
+                <!-- Agent ID Notification Banner -->
+                <div id="bolnaPaymentAgentNotice" style="display:none; background:#ecfdf5; border:1px solid #10b981; border-radius:10px; padding:10px 14px; margin-bottom:4px;">
+                    <div style="display:flex; align-items:center; gap:8px; color:#065f46; font-weight:700; font-size:0.85rem; margin-bottom:2px;">
+                        <i class="fas fa-check-circle text-green"></i> Agent Meera Configured
+                    </div>
+                    <span style="font-size:0.75rem; color:#047857;">Voice AI is active for payment recovery calls.</span>
+                </div>
+
+                <div class="bolna-customer-card">
+                    <div>
+                        <h4 id="bolnaModalCustomerName" style="margin:0 0 4px 0; font-size:1.05rem; font-weight:700; color:#0f172a;">Customer Name</h4>
+                        <span id="bolnaModalInvoiceInfo" style="font-size:0.75rem; color:#64748b;">Invoice: INV-0000 · Due: --</span>
+                    </div>
+                    <div style="text-align:right;">
+                        <div id="bolnaModalAmountDue" style="font-size:1.2rem; font-weight:800; color:#ef4444;">₹0</div>
+                        <span id="bolnaModalOverdueBadge" style="font-size:0.7rem; background:#fee2e2; color:#ef4444; padding:2px 8px; border-radius:4px; font-weight:600;">0 days overdue</span>
+                    </div>
+                </div>
+
+                <div class="bolna-input-group">
+                    <label for="bolnaRecipientPhone"><i class="fas fa-mobile-alt"></i> Recipient Phone Number (E.164)</label>
+                    <input type="text" id="bolnaRecipientPhone" placeholder="+10000000000" value="+91">
+                    <div class="bolna-hint"><i class="fas fa-info-circle"></i> You can enter your own mobile number (with country code like +91) to test and receive the live AI phone call on your phone!</div>
+                </div>
+
+                <div class="bolna-input-group">
+                    <label for="bolnaLanguageSelect"><i class="fas fa-language"></i> Agent Voice & Language</label>
+                    <select id="bolnaLanguageSelect">
+                        <option value="hi" selected>Hindi (हिंदी - Agent Meera - Recommended)</option>
+                        <option value="hinglish">Hinglish (Hindi + English mix)</option>
+                        <option value="en">English (Professional Indian Accent)</option>
+                        <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                    </select>
+                </div>
+
+                <div style="margin-top:6px;">
+                    <button class="bolna-call-btn" id="btnExecuteBolnaCall" style="background:linear-gradient(135deg, #6366f1, #4f46e5);">
+                        <i class="fas fa-phone-alt"></i> Call Customer with Agent Meera
+                    </button>
+                </div>
+
+                <!-- Call Status & Progress Box -->
+                <div id="bolnaCallProgressBox" style="display:none; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:14px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <span class="bolna-pulse-dot" id="bolnaLivePulse" style="background-color:#6366f1; box-shadow:0 0 0 0 rgba(99,102,241,0.7);"></span>
+                            <strong id="bolnaLiveStatusText" style="font-size:0.85rem; color:#0f172a;">Initiating Call...</strong>
+                        </div>
+                        <span id="bolnaLiveDuration" style="font-size:0.75rem; color:#64748b;">Duration: 0s</span>
+                    </div>
+                    <div id="bolnaStatusNotice" style="font-size:0.75rem; color:#475569; margin-bottom:12px;">
+                        Agent Meera is calling the customer to discuss payment collection.
+                    </div>
+
+                    <!-- Call Outcome & Extraction Cards -->
+                    <div id="bolnaOutcomeSection" style="display:none; margin-top:12px; border-top:1px dashed #cbd5e1; padding-top:12px;">
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+                            <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:10px;">
+                                <span style="font-size:0.7rem; color:#64748b; display:block;">Promise-to-Pay Date</span>
+                                <strong id="bolnaOutcomePromise" style="font-size:0.9rem; color:#059669;">Not recorded yet</strong>
+                            </div>
+                            <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:10px;">
+                                <span style="font-size:0.7rem; color:#64748b; display:block;">Customer Risk Update</span>
+                                <strong id="bolnaOutcomeRisk" style="font-size:0.9rem; color:#0f172a;">Medium</strong>
+                            </div>
+                        </div>
+
+                        <div id="bolnaRecordingContainer" style="display:none; margin-bottom:12px;">
+                            <label style="font-size:0.75rem; font-weight:600; color:#475569; display:block; margin-bottom:4px;"><i class="fas fa-play-circle"></i> Call Audio Recording</label>
+                            <audio id="bolnaAudioPlayer" controls style="width:100%; height:36px;"></audio>
+                        </div>
+
+                        <div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                                <label style="font-size:0.75rem; font-weight:600; color:#475569; margin:0;"><i class="fas fa-comments"></i> Conversation Transcript</label>
+                                <button id="btnRefreshBolnaStatus" style="background:none; border:1px solid #cbd5e1; border-radius:4px; font-size:0.7rem; color:#64748b; padding:2px 8px; cursor:pointer;"><i class="fas fa-sync-alt"></i> Refresh</button>
+                            </div>
+                            <div class="bolna-transcript-container" id="bolnaTranscriptList">
+                                <p style="color:#94a3b8; font-size:0.75rem; margin:0;">Waiting for conversation to begin...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kavya AI Advisor Voice Modal (Direct Call to Owner) -->
+    <div class="bolna-modal-overlay" id="kavyaAdvisorModal">
+        <div class="bolna-modal-box">
+            <div class="bolna-modal-header" style="background: linear-gradient(135deg, #064e3b, #0f172a);">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <div style="width:40px; height:40px; border-radius:50%; background:#10b981; display:flex; align-items:center; justify-content:center; color:white; font-size:1.1rem; box-shadow:0 2px 8px rgba(16,185,129,0.4);">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div>
+                        <h3 style="margin:0; font-size:1.1rem; font-weight:700; color:#ffffff;">Kavya · AI Business Advisor</h3>
+                        <span style="font-size:0.75rem; color:#a7f3d0;"><i class="fas fa-phone-alt"></i> Voice AI (Live Owner Phone Consultation)</span>
+                    </div>
+                </div>
+                <button class="bolna-modal-close" id="btnCloseKavyaModal">&times;</button>
+            </div>
+            <div class="bolna-modal-body">
+                <div style="background:linear-gradient(135deg, rgba(16,185,129,0.08), rgba(99,102,241,0.08)); border:1px solid rgba(16,185,129,0.3); border-radius:10px; padding:12px 16px;">
+                    <strong style="display:block; font-size:0.85rem; color:#065f46; margin-bottom:4px;">
+                        <i class="fas fa-sparkles"></i> Direct Voice Call to Business Owner
+                    </strong>
+                    <p style="margin:0; font-size:0.75rem; color:#475569; line-height:1.4;">
+                        Kavya will dial your phone number and speak with you in Hindi, Hinglish, or English. She has live access to your revenue, margins, pending collections, and low-stock items.
+                    </p>
+                </div>
+
+                <div class="bolna-input-group">
+                    <label for="kavyaRecipientPhone"><i class="fas fa-mobile-alt"></i> Your Mobile Number (E.164 format with +91)</label>
+                    <input type="text" id="kavyaRecipientPhone" placeholder="+10000000000" value="+91">
+                    <div class="bolna-hint"><i class="fas fa-info-circle"></i> Kavya will ring this number directly. Make sure to keep your phone nearby!</div>
+                </div>
+
+                <div class="bolna-input-group">
+                    <label for="kavyaConsultationTopic"><i class="fas fa-list-check"></i> Discussion Agenda / Topic</label>
+                    <select id="kavyaConsultationTopic">
+                        <option value="Daily Business Briefing: Revenue, Net Profit, Overdue Udhaar, and Low Stock" selected>Daily Business Briefing (Revenue, Net Profit & Udhaar)</option>
+                        <option value="Overdue Udhaar and Customer Collections Priorities">Overdue Udhaar & Recovery Strategy (Who to chase?)</option>
+                        <option value="Inventory Restock and Supplier Rate Check">Low Stock & Supplier Rates Check</option>
+                        <option value="Pricing Optimization and Profit Margin Growth">Pricing & Margin Advisory</option>
+                    </select>
+                </div>
+
+                <div class="bolna-input-group">
+                    <label for="kavyaAdvisorLanguage"><i class="fas fa-language"></i> Preferred Voice Language</label>
+                    <select id="kavyaAdvisorLanguage">
+                        <option value="hi" selected>Hindi (हिंदी - Kavya Voice - Recommended)</option>
+                        <option value="hinglish">Hinglish (Hindi + English mix)</option>
+                        <option value="en">English (Professional Indian accent)</option>
+                        <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                    </select>
+                </div>
+
+                <div style="margin-top:6px;">
+                    <button class="bolna-call-btn" id="btnExecuteKavyaCall" style="background:linear-gradient(135deg, #10b981, #059669);">
+                        <i class="fas fa-phone-volume"></i> Call My Phone Now
+                    </button>
+                </div>
+
+                <!-- Live Advisor Call Progress Box -->
+                <div id="kavyaCallProgressBox" style="display:none; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:14px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <span class="bolna-pulse-dot" id="kavyaLivePulse"></span>
+                            <strong id="kavyaLiveStatusText" style="font-size:0.85rem; color:#0f172a;">Initiating Call...</strong>
+                        </div>
+                        <span id="kavyaLiveDuration" style="font-size:0.75rem; color:#64748b;">Duration: 0s</span>
+                    </div>
+                    <div id="kavyaStatusNotice" style="font-size:0.75rem; color:#475569; margin-bottom:12px;">
+                        Kavya is dialing your number. Please pick up the incoming call!
+                    </div>
+
+                    <div id="kavyaRecordingContainer" style="display:none; margin-bottom:12px;">
+                        <label style="font-size:0.75rem; font-weight:600; color:#475569; display:block; margin-bottom:4px;"><i class="fas fa-play-circle"></i> Audio Recording</label>
+                        <audio id="kavyaAudioPlayer" controls style="width:100%; height:36px;"></audio>
+                    </div>
+
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                            <label style="font-size:0.75rem; font-weight:600; color:#475569; margin:0;"><i class="fas fa-comments"></i> Live Conversation Transcript</label>
+                            <button id="btnRefreshKavyaStatus" style="background:none; border:1px solid #cbd5e1; border-radius:4px; font-size:0.7rem; color:#64748b; padding:2px 8px; cursor:pointer;"><i class="fas fa-sync-alt"></i> Refresh</button>
+                        </div>
+                        <div class="bolna-transcript-container" id="kavyaTranscriptList">
+                            <p style="color:#94a3b8; font-size:0.75rem; margin:0;">Waiting for call to connect...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aarav Supplier Intelligence Voice Modal -->
+    <div class="bolna-modal-overlay" id="aaravSupplierModal">
+        <div class="bolna-modal-box">
+            <div class="bolna-modal-header" style="background: linear-gradient(135deg, #064e3b, #0f172a);">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <div style="width:40px; height:40px; border-radius:50%; background:#10b981; display:flex; align-items:center; justify-content:center; color:white; font-size:1.1rem; box-shadow:0 2px 8px rgba(16,185,129,0.4);">
+                        <i class="fas fa-truck-fast"></i>
+                    </div>
+                    <div>
+                        <h3 style="margin:0; font-size:1.1rem; font-weight:700; color:#ffffff;">Aarav · Supplier Procurement Agent</h3>
+                        <span style="font-size:0.75rem; color:#a7f3d0;"><i class="fas fa-phone-volume"></i> Voice AI Enabled</span>
+                    </div>
+                </div>
+                <button class="bolna-modal-close" id="btnCloseAaravModal">&times;</button>
+            </div>
+            <div class="bolna-modal-body">
+                <div class="bolna-customer-card">
+                    <div>
+                        <h4 id="aaravModalSupplierName" style="margin:0 0 4px 0; font-size:1.05rem; font-weight:700; color:#0f172a;">Example Supplier B</h4>
+                        <span id="aaravModalContactInfo" style="font-size:0.75rem; color:#64748b;">Contact: Sample Contact B · Category: Kitchen Gadgets</span>
+                    </div>
+                    <div style="text-align:right;">
+                        <span id="aaravModalScoreBadge" style="font-size:0.75rem; background:#ecfdf5; color:#047857; border:1px solid #10b981; padding:3px 8px; border-radius:4px; font-weight:700;">8.0 / 10 Excellent</span>
+                    </div>
+                </div>
+
+                <div class="bolna-input-group">
+                    <label for="aaravRecipientPhone"><i class="fas fa-mobile-alt"></i> Supplier Phone Number (E.164 format)</label>
+                    <input type="text" id="aaravRecipientPhone" placeholder="+10000000000" value="+91">
+                    <div class="bolna-hint"><i class="fas fa-info-circle"></i> You can enter your own phone number (with country code like +91) to receive and test Agent Aarav's live call!</div>
+                </div>
+
+                <div class="bolna-input-group">
+                    <label for="aaravCallReason"><i class="fas fa-clipboard-list"></i> Procurement Call Objective</label>
+                    <select id="aaravCallReason">
+                        <option value="quote" selected>Request Price Quote & Minimum Order Quantity</option>
+                        <option value="stock_confirmation">Confirm Immediate Stock Availability & Lead Time</option>
+                        <option value="delivery_followup">Follow up on Pending Order Delivery</option>
+                        <option value="price_review">Review Current Rates & Volume Discount Tiers</option>
+                    </select>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <div class="bolna-input-group">
+                        <label for="aaravProductName"><i class="fas fa-box"></i> Target Products</label>
+                        <input type="text" id="aaravProductName" placeholder="e.g. Kitchen Gadgets, Commercial FMCG Supplies" value="Kitchen Gadgets">
+                    </div>
+                    <div class="bolna-input-group">
+                        <label for="aaravOrderQty"><i class="fas fa-cubes"></i> Order Quantity</label>
+                        <input type="text" id="aaravOrderQty" placeholder="e.g. 50 units" value="50 units">
+                    </div>
+                </div>
+
+                <div class="bolna-input-group">
+                    <label for="aaravLanguageSelect"><i class="fas fa-language"></i> Agent Voice Language</label>
+                    <select id="aaravLanguageSelect">
+                        <option value="en" selected>English (Professional Business Procurement - Recommended)</option>
+                        <option value="hi">Hindi (हिंदी - Procurement Specialist)</option>
+                        <option value="hinglish">Hinglish (Hindi + English mix)</option>
+                    </select>
+                </div>
+
+                <div style="margin-top:4px;">
+                    <button class="bolna-call-btn" id="btnExecuteAaravCall" style="background:linear-gradient(135deg, #10b981, #059669);">
+                        <i class="fas fa-phone-alt"></i> Call Supplier with Agent Aarav
+                    </button>
+                </div>
+
+                <!-- Call Status & Progress Box -->
+                <div id="aaravCallProgressBox" style="display:none; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:14px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <span class="bolna-pulse-dot" id="aaravLivePulse"></span>
+                            <strong id="aaravLiveStatusText" style="font-size:0.85rem; color:#0f172a;">Connecting with Agent Aarav...</strong>
+                        </div>
+                        <span id="aaravLiveDuration" style="font-size:0.75rem; color:#64748b;">Duration: 0s</span>
+                    </div>
+                    <div id="aaravStatusNotice" style="font-size:0.75rem; color:#475569; margin-bottom:12px;">
+                        Agent Aarav is placing a procurement call to the supplier.
+                    </div>
+
+                    <div id="aaravRecordingContainer" style="display:none; margin-bottom:12px;">
+                        <label style="font-size:0.75rem; font-weight:600; color:#475569; display:block; margin-bottom:4px;"><i class="fas fa-play-circle"></i> Supplier Call Audio Recording</label>
+                        <audio id="aaravAudioPlayer" controls style="width:100%; height:36px;"></audio>
+                    </div>
+
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                            <label style="font-size:0.75rem; font-weight:600; color:#475569; margin:0;"><i class="fas fa-comments"></i> Procurement Conversation Transcript</label>
+                            <button id="btnRefreshAaravStatus" style="background:none; border:1px solid #cbd5e1; border-radius:4px; font-size:0.7rem; color:#64748b; padding:2px 8px; cursor:pointer;"><i class="fas fa-sync-alt"></i> Refresh</button>
+                        </div>
+                        <div class="bolna-transcript-container" id="aaravTranscriptList">
+                            <p style="color:#94a3b8; font-size:0.75rem; margin:0;">Waiting for call to connect...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🎙️ GNANI AI FLOATING TAP VOICE ICON (BOTTOM-LEFT) -->
+    <div class="gnani-floating-widget" id="gnaniFloatingWidget">
+        <!-- Floating Popover Card (opens when tapped or recording) -->
+        <div class="gnani-floating-popover" id="gnaniTranscriptBox">
+            <div class="gnani-popover-header">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span class="gnani-dot"></span>
+                    <strong style="font-size:0.85rem; color:#0f172a; display:flex; align-items:center; gap:6px;">
+                        <i class="fas fa-wave-square" style="color:#6366f1;"></i> Gnani AI Voice
+                    </strong>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                    <select id="gnaniHeroLang" class="gnani-mini-lang-dropdown" title="Select Speech Language">
+                        <option value="indic-auto" selected>🇮🇳 Auto Detect</option>
+                        <option value="hi-IN">🗣️ Hindi (हिंदी)</option>
+                        <option value="en-IN">🇬🇧 English (India)</option>
+                        <option value="kn-IN">🟡 Kannada (ಕನ್ನಡ)</option>
+                        <option value="ta-IN">🔴 Tamil (தமிழ்)</option>
+                        <option value="te-IN">🔵 Telugu (తెలుగు)</option>
+                        <option value="mr-IN">🟠 Marathi (मराठी)</option>
+                        <option value="gu-IN">🟣 Gujarati (ગુજરાતી)</option>
+                    </select>
+                    <button id="btnCloseGnaniFloat" class="gnani-popover-close-btn" title="Close">&times;</button>
+                </div>
+            </div>
+            <div class="gnani-popover-body">
+                <p id="gnaniHeroStatus" style="margin:0 0 10px 0; font-size:0.75rem; color:#64748b;">
+                    Tap mic & speak in <strong>Hindi, English, Kannada, Tamil, or Hinglish</strong>
+                </p>
+
+                <!-- Recording waves animation (shown while speaking) -->
+                <div class="gnani-live-waves" id="gnaniLiveWaves" style="display:none;">
+                    <div class="gnani-wave-bar"></div>
+                    <div class="gnani-wave-bar"></div>
+                    <div class="gnani-wave-bar"></div>
+                    <div class="gnani-wave-bar"></div>
+                    <div class="gnani-wave-bar"></div>
+                    <span class="gnani-recording-timer" id="gnaniTimerDisplay">00:00</span>
+                    <span style="font-size:0.72rem; color:#ef4444; font-weight:600;">Listening... tap mic to finish</span>
+                </div>
+
+                <!-- Live Prompt / Transcript Box -->
+                <div class="gnani-prompt-placeholder" id="gnaniPromptPlaceholder">
+                    <i class="fas fa-microphone-lines" style="color:#94a3b8; font-size:1.05rem;"></i>
+                    <span id="gnaniTranscriptText">Tap mic to speak your business query...</span>
+                </div>
+
+                <!-- Result action bar (shown when transcript is ready) -->
+                <div class="gnani-result-actions" id="gnaniResultActions" style="display:none;">
+                    <button id="btnGnaniAskAdvisor" class="gnani-action-btn primary"><i class="fas fa-sparkles"></i> Ask AI Advisor</button>
+                    <button id="btnGnaniClear" class="gnani-action-btn ghost" title="Clear"><i class="fas fa-times"></i></button>
+                </div>
+
+                <!-- Quick Voice Suggestions Chips -->
+                <div class="gnani-chips-row">
+                    <button class="gnani-voice-chip" data-query="Arun paid me today 3k" style="border-color:#10b981; color:#10b981;"><i class="fas fa-book-bookmark" style="color:#10b981;"></i> "Arun paid 3k"</button>
+                    <button class="gnani-voice-chip" data-query="Aaj kitna sales hua?"><i class="fas fa-microphone"></i> "Aaj sales?"</button>
+                    <button class="gnani-voice-chip" data-query="Kis customer ka sabse zyada udhaar baki hai?"><i class="fas fa-microphone"></i> "Udhaar status?"</button>
+                    <button class="gnani-voice-chip" data-query="Kaunsa stock khatam hone wala hai?"><i class="fas fa-microphone"></i> "Low stock?"</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom-Left Floating Voice Button -->
+        <div class="gnani-floating-btn-wrap">
+            <button id="btnGnaniHeroMic" class="gnani-floating-tap-btn" title="Tap to speak (Gnani.ai Voice)">
+                <i class="fas fa-microphone"></i>
+                <span class="gnani-floating-live-dot" title="Gnani STT Active"></span>
+            </button>
+            <span class="gnani-floating-tap-tooltip">Tap to speak (Gnani AI)</span>
+        </div>
+    </div>
+
+    <script src="app.js?v=20261121_gnani_float"></script>
+
+    <!-- ElevenLabs Conversational AI Widget -->
+    <elevenlabs-convai agent-id="agent_7301m7yskfjberetytdk0ds7gdag"></elevenlabs-convai>
+    <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+</body>
+</html>
+
+<!-- Updated: 2026-11-22 -->

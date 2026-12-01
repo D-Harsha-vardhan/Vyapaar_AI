@@ -1,0 +1,2 @@
+fastmcp==4.2.6
+openpyxl>=3.1.5,<4
