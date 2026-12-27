@@ -2,6 +2,8 @@
 
 Vyapaar AI is a business dashboard and assistant for small and medium-sized
 businesses. The FastAPI application serves the dashboard and existing business
+
+> **Built for grounded business insights:** Specialist agents handle focused questions, while ledger tools remain read-only and identify their data sources.
 APIs. Gnani classifies supported queries and routes them to specialist agents.
 For read-only data operations, the application starts a local MCP server over
 STDIO and discovers its tools and schemas at runtime.
